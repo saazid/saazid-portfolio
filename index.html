@@ -411,17 +411,17 @@
            HERO
            ============================================================ */
         #hero {
-            min-height: auto;
+            min-height: 62vh;
             display: flex;
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 88px 0 28px 0;
+            padding: 110px 0 65px 0;
             position: relative;
             overflow: hidden;
             background: transparent;
         }
-        #about { padding-top: 12px; }
+        #about { padding-top: 25px; }
         #hero .container { position: relative; z-index: 1; }
 
         /* Ambient backdrop: soft drifting orbs only (no grid lines) */
@@ -440,7 +440,7 @@
         /* Choreographed hero entrance */
         .hero-text h1 {
             font-size: 3.2rem; line-height: 1.08; letter-spacing: -0.02em; font-weight: 700;
-            margin-bottom: 0.35rem;
+            margin-bottom: 0.45rem;
             background: var(--grad-h1);
             -webkit-background-clip: text; background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -448,11 +448,11 @@
         }
         .hero-text h2 {
             font-size: 1.4rem; font-weight: 500; color: var(--secondary-color);
-            margin-bottom: 0.65rem; min-height: 1.5em;
+            margin-bottom: 0.85rem; min-height: 1.7em;
             animation: heroFadeUp 1s var(--ease) 0.30s both;
         }
         .hero-text p {
-            max-width: 700px; margin: 0 auto 1.1rem auto; font-size: 1.02rem;
+            max-width: 700px; margin: 0 auto 1.35rem auto; font-size: 1.02rem;
             animation: heroFadeUp 1s var(--ease) 0.50s both;
         }
         .hero-text .btn-wrap { display: inline-block; animation: heroFadeUp 1s var(--ease) 0.70s both; }
@@ -871,7 +871,7 @@
 
         @media (max-width: 768px) {
             .hero-orbs .orb { display: none; }
-            #hero { padding: 76px 0 22px 0; }
+            #hero { min-height: 54vh; padding: 90px 0 45px 0; }
             .about-grid { grid-template-columns: 1fr; }
             .hero-text h1 { font-size: 2.1rem; }
             .hero-text h2 { font-size: 1.2rem; }
