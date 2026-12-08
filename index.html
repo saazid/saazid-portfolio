@@ -11,47 +11,111 @@
 
     <style>
         /* ============================================================
-           CSS VARIABLES — dark / light theme tokens
+           DESIGN TOKENS — Night View (default) / Day View (body.light-mode)
            ============================================================ */
         :root {
-            --bg-overlay:      rgba(0, 0, 0, 0.85);
-            --text-color:      #f1f5f9;
-            --text-muted:      #cbd5e1;
+            --ease:        cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-theme:  cubic-bezier(0.22, 1, 0.36, 1);
+            --ease-out:    cubic-bezier(0.22, 0.61, 0.36, 1);
+
+            /* NIGHT — Aerospace & Geospatial Midnight */
+            --bg-base:         #050914;
+            --bg-overlay:      rgba(5, 9, 20, 0.88);
+            --glow-a:          rgba(34, 211, 238, 0.09);
+            --glow-b:          rgba(52, 211, 153, 0.07);
+            --text-color:      #f8fafc;
+            --text-muted:      #94a3b8;
             --primary-color:   #22d3ee;
-            --secondary-color: #60a5fa;
-            --glass-bg:        rgba(255, 255, 255, 0.03);
-            --glass-border:    rgba(255, 255, 255, 0.08);
-            --glass-shadow:    0 4px 30px rgba(0, 0, 0, 0.5);
-            --nav-bg:          rgba(15, 23, 42, 0.98);
+            --secondary-color: #38bdf8;
+            --accent-2:        #34d399;
+            --h3-color:        #22d3ee;
+            --link-color:      #22d3ee;
+            --meta-color:      #7dd3fc;
+            --glass-bg:        rgba(13, 21, 38, 0.72);
+            --glass-border:    rgba(34, 211, 238, 0.18);
+            --glass-shadow:    0 14px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+            --glass-hover:     0 22px 56px rgba(34, 211, 238, 0.12), 0 12px 36px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            --nav-bg:          rgba(8, 14, 28, 0.58);
+            --nav-bg-scrolled: rgba(6, 11, 24, 0.82);
+            --nav-border:      rgba(34, 211, 238, 0.18);
+            --nav-shadow:      0 10px 34px rgba(0, 0, 0, 0.35);
+            --divider:         rgba(148, 163, 184, 0.16);
+            --line-strong:     rgba(34, 211, 238, 0.28);
+            --pill-bg:         rgba(34, 211, 238, 0.10);
+            --pill-border:     rgba(34, 211, 238, 0.30);
+            --spot:            rgba(34, 211, 238, 0.10);
+            --rim:             rgba(34, 211, 238, 0.55);
+            --grid-line:       rgba(34, 211, 238, 0.075);
+            --orb-opacity:     0.20;
+            --grad-title:      linear-gradient(100deg, #22d3ee 0%, #38bdf8 55%, #34d399 100%);
+            --grad-h1:         linear-gradient(100deg, #f8fafc 8%, #7dd3fc 55%, #22d3ee 100%);
+            --btn-hover-fg:    #03111a;
+            --img-fade:        linear-gradient(to top, rgba(5, 9, 20, 0.80), rgba(5, 9, 20, 0) 60%);
+            --scroll-thumb:    rgba(34, 211, 238, 0.35);
         }
 
         body.light-mode {
-            --bg-overlay:      rgba(255, 255, 255, 0.85);
+            /* DAY — Editorial Daylight */
+            --bg-base:         #f4f7fb;
+            --bg-overlay:      rgba(244, 247, 251, 0.90);
+            --glow-a:          rgba(2, 132, 199, 0.08);
+            --glow-b:          rgba(13, 148, 136, 0.07);
             --text-color:      #0f172a;
             --text-muted:      #334155;
-            --primary-color:   #0891b2;
-            --secondary-color: #2563eb;
-            --glass-bg:        rgba(255, 255, 255, 0.6);
-            --glass-border:    rgba(0, 0, 0, 0.1);
-            --nav-bg:          rgba(255, 255, 255, 0.95);
+            --primary-color:   #0284c7;
+            --secondary-color: #0d9488;
+            --accent-2:        #0d9488;
+            --h3-color:        #0369a1;
+            --link-color:      #0369a1;
+            --meta-color:      #0f766e;
+            --glass-bg:        rgba(255, 255, 255, 0.88);
+            --glass-border:    #cbd5e1;
+            --glass-shadow:    0 12px 32px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            --glass-hover:     0 22px 50px rgba(2, 132, 199, 0.15), 0 6px 14px rgba(15, 23, 42, 0.06), inset 0 1px 0 #fff;
+            --nav-bg:          rgba(255, 255, 255, 0.70);
+            --nav-bg-scrolled: rgba(255, 255, 255, 0.90);
+            --nav-border:      #cbd5e1;
+            --nav-shadow:      0 10px 30px rgba(15, 23, 42, 0.08);
+            --divider:         rgba(100, 116, 139, 0.22);
+            --line-strong:     rgba(2, 132, 199, 0.35);
+            --pill-bg:         rgba(2, 132, 199, 0.09);
+            --pill-border:     rgba(2, 132, 199, 0.30);
+            --spot:            rgba(2, 132, 199, 0.085);
+            --rim:             rgba(2, 132, 199, 0.55);
+            --grid-line:       rgba(2, 132, 199, 0.10);
+            --orb-opacity:     0.16;
+            --grad-title:      linear-gradient(100deg, #0284c7 0%, #0d9488 100%);
+            --grad-h1:         linear-gradient(100deg, #0f172a 8%, #0369a1 58%, #0d9488 100%);
+            --btn-hover-fg:    #ffffff;
+            --img-fade:        linear-gradient(to top, rgba(15, 23, 42, 0.60), rgba(15, 23, 42, 0) 60%);
+            --scroll-thumb:    rgba(2, 132, 199, 0.4);
         }
 
         /* ============================================================
            RESET & BASE
-           (transition: all removed from * to avoid conflicting with
-            scroll-reveal and keyframe animations)
            ============================================================ */
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; font-size: 15px; }
+        html { scroll-behavior: smooth; font-size: 15px; scroll-padding-top: 92px; }
 
         body {
             font-family: 'Poppins', sans-serif;
             color: var(--text-color);
+            background-color: var(--bg-base);
             min-height: 100vh;
             overflow-x: hidden;
-            line-height: 1.5;
-            transition: background 0.3s ease, color 0.3s ease;
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+            transition: background-color 0.55s var(--ease-theme), color 0.45s ease;
         }
+        /* Disables transitions during first paint so a saved theme does not "animate in" on load */
+        body.theme-init *, body.theme-init *::before, body.theme-init *::after { transition: none !important; }
+
+        ::selection { background: var(--primary-color); color: var(--btn-hover-fg); }
+        html { scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) transparent; }
+        ::-webkit-scrollbar { width: 9px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 9px; }
 
         /* ============================================================
            BACKGROUND
@@ -72,234 +136,370 @@
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
             z-index: -1;
-            background: var(--bg-overlay);
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
-            transition: background 0.3s ease;
+            background-color: var(--bg-overlay);
+            backdrop-filter: blur(6px) saturate(1.1);
+            -webkit-backdrop-filter: blur(6px) saturate(1.1);
+            transition: background-color 0.55s var(--ease-theme);
+        }
+        .glass-overlay::before {
+            content: '';
+            position: absolute; inset: 0;
+            background:
+                radial-gradient(900px 520px at 12% 0%,  var(--glow-a), transparent 62%),
+                radial-gradient(820px 520px at 92% 38%, var(--glow-b), transparent 62%);
+            pointer-events: none;
         }
 
         /* ============================================================
-           UTILITIES
+           UTILITIES & TYPOGRAPHY
            ============================================================ */
-        .container {
-            max-width: 1150px;
-            margin: 0 auto;
-            padding: 0 15px;
-        }
+        .container { max-width: 1150px; margin: 0 auto; padding: 0 18px; }
 
         .section-title {
+            position: relative;
+            display: block;
             text-align: center;
             font-size: 2rem;
-            margin-bottom: 1.5rem;
             font-weight: 700;
-            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            margin-bottom: 2.4rem;
+            padding-bottom: 0.95rem;
+            background: var(--grad-title);
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
             text-transform: uppercase;
-            letter-spacing: 1px;
-            position: relative;
+            letter-spacing: 0.14em;
         }
-        /* No underline decoration on section titles */
-        .section-title::after { display: none; }
+        .section-title::after {
+            content: '';
+            position: absolute; left: 50%; bottom: 0;
+            width: 64px; height: 3px; border-radius: 3px;
+            transform: translateX(-50%);
+            background: var(--grad-title);
+        }
 
-        h3 { font-size: 1.3rem; color: var(--primary-color); margin-bottom: 0.5rem; transition: color 0.3s ease; }
-        h4 { font-size: 1.1rem; color: var(--text-color); font-weight: 600; margin-bottom: 0.2rem; transition: color 0.3s ease; }
-        p, li { font-size: 0.95rem; color: var(--text-muted); transition: color 0.3s ease; }
+        h3 { font-size: 1.28rem; line-height: 1.35; letter-spacing: -0.005em; color: var(--h3-color); margin-bottom: 0.35rem; }
+        h4 { font-size: 1.05rem; color: var(--text-color); font-weight: 600; margin-bottom: 0.25rem; }
+        p, li { font-size: 0.95rem; color: var(--text-muted); }
+        strong { color: var(--text-color); font-weight: 600; }
+
+        /* Smooth day/night colour fades on text */
+        h1, h2, h3, h4, p, li, strong, em, .info-item, .exp-date, .exp-course, .pub-meta, .pub-meta span {
+            transition: color 0.45s ease, background-color 0.55s var(--ease-theme), border-color 0.45s ease;
+        }
 
         /* ============================================================
-           NAVIGATION
+           SCROLL PROGRESS BAR  (element created by JS)
+           ============================================================ */
+        .scroll-progress {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 3px;
+            z-index: 1002;
+            transform-origin: 0 50%;
+            transform: scaleX(0);
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color), var(--accent-2));
+            box-shadow: 0 0 14px var(--rim);
+            pointer-events: none;
+            will-change: transform;
+        }
+
+        /* ============================================================
+           NAVIGATION — floating frosted-glass pill
+           (blur lives on ::before so the mobile drawer can stay position:fixed)
            ============================================================ */
         nav {
             position: fixed;
-            top: 0; width: 100%; padding: 0.6rem 0; z-index: 1000;
+            top: 12px; left: 0; right: 0;
+            width: min(1150px, calc(100% - 24px));
+            margin: 0 auto;
+            z-index: 1000;
+            padding: 0.42rem 0;
+            border-radius: 999px;
+            transition: padding 0.4s var(--ease), top 0.4s var(--ease);
+        }
+        nav::before {
+            content: '';
+            position: absolute; inset: 0;
+            z-index: -1;
+            border-radius: inherit;
             background: var(--nav-bg);
-            border-bottom: 1px solid var(--glass-border);
-            transition: padding 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+            border: 1px solid var(--nav-border);
+            box-shadow: var(--nav-shadow);
+            backdrop-filter: blur(10px) saturate(1.4);
+            -webkit-backdrop-filter: blur(10px) saturate(1.4);
+            transition: background-color 0.55s var(--ease-theme), border-color 0.45s ease, box-shadow 0.45s ease, backdrop-filter 0.4s ease, -webkit-backdrop-filter 0.4s ease;
         }
-        nav.scrolled {
-            padding: 0.3rem 0;
-            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.5);
+        nav.scrolled { top: 8px; padding: 0.28rem 0; }
+        nav.scrolled::before {
+            background: var(--nav-bg-scrolled);
+            backdrop-filter: blur(24px) saturate(1.7);
+            -webkit-backdrop-filter: blur(24px) saturate(1.7);
         }
-        nav .container { display: flex; justify-content: space-between; align-items: center; }
+        nav .container {
+            max-width: none;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 0.7rem 0 1.4rem;
+        }
 
         .logo {
-            font-size: 1.2rem; font-weight: 700;
-            color: var(--primary-color); text-decoration: none;
-            transition: color 0.3s ease;
+            font-size: 1.1rem; font-weight: 700; letter-spacing: 0.02em;
+            text-decoration: none;
+            background: var(--grad-title);
+            -webkit-background-clip: text; background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
-        .nav-links { display: flex; list-style: none; gap: 1.2rem; }
+        .nav-links { position: relative; isolation: isolate; display: flex; list-style: none; gap: 0.15rem; }
         .nav-links a {
+            display: block;
             color: var(--text-color); text-decoration: none;
-            font-size: 0.9rem; font-weight: 500;
-            position: relative;
+            font-size: 0.8rem; font-weight: 500;
+            padding: 0.45rem 0.65rem;
+            border-radius: 999px;
             transition: color 0.3s ease;
-        }
-        /* Underline indicator on nav links */
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -3px; left: 0;
-            width: 0; height: 2px;
-            background: var(--primary-color);
-            border-radius: 1px;
-            transition: width 0.3s ease;
         }
         .nav-links a:hover,
-        .nav-links a.active       { color: var(--primary-color); }
-        .nav-links a:hover::after,
-        .nav-links a.active::after { width: 100%; }
+        .nav-links a.active { color: var(--link-color); }
 
-        .nav-actions { display: flex; align-items: center; gap: 15px; }
+        /* Sliding active-section pill (element created by JS) */
+        .nav-indicator {
+            position: absolute; left: 0; top: 0; bottom: 0;
+            z-index: -1;
+            width: 0; opacity: 0;
+            border-radius: 999px;
+            background: var(--pill-bg);
+            border: 1px solid var(--pill-border);
+            pointer-events: none;
+            transition: transform 0.55s var(--ease), width 0.55s var(--ease), opacity 0.3s ease, background-color 0.45s ease, border-color 0.45s ease;
+        }
+
+        .nav-actions { display: flex; align-items: center; gap: 10px; }
         .menu-toggle {
             display: none; cursor: pointer;
-            color: var(--text-color); font-size: 1.5rem;
-            transition: transform 0.3s ease, color 0.3s ease;
+            width: 38px; height: 38px; border-radius: 50%;
+            place-items: center;
+            color: var(--text-color); font-size: 1.15rem;
+            transition: transform 0.3s ease, color 0.3s ease, background-color 0.3s ease;
         }
+        .menu-toggle:hover { background: var(--pill-bg); color: var(--link-color); }
+
         #theme-toggle {
-            background: none; border: none;
-            color: var(--text-color); cursor: pointer; font-size: 1.1rem;
-            transition: color 0.3s ease, transform 0.3s ease;
+            display: grid; place-items: center;
+            width: 38px; height: 38px; border-radius: 50%;
+            background: var(--pill-bg);
+            border: 1px solid var(--pill-border);
+            color: var(--link-color);
+            cursor: pointer; font-size: 1rem;
+            transition: color 0.45s ease, background-color 0.45s ease, border-color 0.45s ease, box-shadow 0.35s ease, transform 0.35s var(--ease);
         }
-        #theme-toggle:hover { transform: rotate(20deg); }
+        #theme-toggle i { transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        #theme-toggle:hover { box-shadow: 0 0 0 4px var(--pill-bg), 0 0 18px var(--rim); transform: translateY(-1px); }
+        #theme-toggle:hover i { transform: rotate(22deg) scale(1.12); }
+        #theme-toggle.icon-swap i { animation: iconSwap 0.55s cubic-bezier(0.34, 1.56, 0.64, 1); }
 
         /* ============================================================
-           SECTIONS
+           KEYFRAMES
            ============================================================ */
-        section { padding: 35px 0; }
-
-        .glass-card {
-            background: var(--glass-bg);
-            border-radius: 12px;
-            box-shadow: var(--glass-shadow);
-            backdrop-filter: blur(5px);
-            -webkit-backdrop-filter: blur(5px);
-            border: 1px solid var(--glass-border);
-            padding: 1.5rem;
-            height: 100%;
-            transition: transform 0.4s ease, border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
-        }
-        .glass-card:hover { transform: translateY(-4px); border-color: var(--primary-color); box-shadow: 0 8px 40px rgba(34, 211, 238, 0.1); }
-
-        /* ============================================================
-           KEYFRAME ANIMATIONS
-           ============================================================ */
-
-        /* Hero text entrance */
         @keyframes heroFadeUp {
-            from { opacity: 0; transform: translateY(45px); }
-            to   { opacity: 1; transform: translateY(0);    }
+            from { opacity: 0; transform: translateY(38px) scale(0.985); }
+            to   { opacity: 1; transform: translateY(0)    scale(1);     }
         }
-
-        /* Floating orb drift */
         @keyframes drift {
-            0%   { transform: translate(0px,   0px)   scale(1);    }
-            25%  { transform: translate(20px, -30px)  scale(1.06); }
-            50%  { transform: translate(-15px,  18px) scale(0.96); }
-            75%  { transform: translate(25px,   8px)  scale(1.04); }
-            100% { transform: translate(0px,   0px)   scale(1);    }
+            0%   { transform: translate3d(0, 0, 0)       scale(1);    }
+            25%  { transform: translate3d(24px, -34px, 0) scale(1.07); }
+            50%  { transform: translate3d(-18px, 20px, 0) scale(0.96); }
+            75%  { transform: translate3d(28px, 10px, 0)  scale(1.04); }
+            100% { transform: translate3d(0, 0, 0)       scale(1);    }
         }
-
-        /* Contact button glow pulse */
+        @keyframes gridDrift { to { transform: translate3d(0, 64px, 0); } }
+        @keyframes ringPulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
         @keyframes pulseGlow {
-            0%,100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0); }
-            50%      { box-shadow: 0 0 22px 8px rgba(34, 211, 238, 0.18); }
+            0%, 100% { box-shadow: 0 0 0 0 transparent; }
+            50%      { box-shadow: 0 0 24px 6px var(--pill-bg); }
         }
-
-        /* Typewriter cursor blink */
-        @keyframes blink {
-            0%,100% { opacity: 1; }
-            50%      { opacity: 0; }
-        }
-
-        /* Profile photo gentle float */
-        @keyframes photoFloat {
-            0%,100% { transform: translateY(0);    }
-            50%      { transform: translateY(-10px); }
-        }
-
-        /* Timeline dot pulse */
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+        @keyframes photoFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
         @keyframes dotPulse {
-            0%,100% { box-shadow: 0 0 0 0   rgba(34, 211, 238, 0.6); }
-            50%      { box-shadow: 0 0 0 7px rgba(34, 211, 238, 0);   }
+            0%, 100% { box-shadow: 0 0 0 0 var(--rim); }
+            50%      { box-shadow: 0 0 0 7px transparent; }
         }
-
-        /* Mobile menu item slide */
         @keyframes fadeSide {
-            to { opacity: 1; transform: translateX(0); }
+            from { opacity: 0; transform: translateX(24px); }
+            to   { opacity: 1; transform: translateX(0); }
         }
+        @keyframes iconSwap {
+            from { transform: rotate(-110deg) scale(0.3); opacity: 0; }
+            to   { transform: rotate(0) scale(1);         opacity: 1; }
+        }
+        @keyframes ripple { to { transform: scale(1); opacity: 0; } }
 
         /* ============================================================
-           SCROLL REVEAL  (class added by JS)
+           SCROLL REVEAL  (classes added by JS)
+           --d = per-element stagger delay (applies to opacity/transform only,
+           so theme colour fades are never delayed)
            ============================================================ */
         .reveal {
             opacity: 0;
-            transform: translateY(32px);
-            transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-                        transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            transform: translateY(34px);
+            transition:
+                opacity 0.8s var(--ease) var(--d, 0s),
+                transform 0.8s var(--ease) var(--d, 0s),
+                background-color 0.55s var(--ease-theme),
+                border-color 0.45s ease,
+                box-shadow 0.45s ease,
+                color 0.45s ease;
         }
-        .reveal.from-left  { transform: translateX(-32px); }
-        .reveal.from-right { transform: translateX(32px);  }
-        .reveal.visible {
-            opacity: 1;
-            transform: translate(0, 0);
+        .reveal.from-left  { transform: translateX(-34px); }
+        .reveal.from-right { transform: translateX(34px);  }
+        .reveal.scale-in   { transform: translateY(18px) scale(0.95); }
+        .reveal.visible    { opacity: 1; transform: translate(0, 0) scale(1); }
+        /* Once the entrance finished: snappy interaction transitions, no stagger */
+        .reveal.settled {
+            transition:
+                opacity 0.3s ease,
+                transform 0.28s var(--ease-out),
+                background-color 0.55s var(--ease-theme),
+                border-color 0.45s ease,
+                box-shadow 0.45s ease,
+                color 0.45s ease;
+        }
+
+        /* ============================================================
+           SECTIONS & GLASS CARDS
+           ============================================================ */
+        section { padding: 42px 0; scroll-margin-top: 92px; }
+
+        .glass-card {
+            position: relative;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 18px;
+            box-shadow: var(--glass-shadow);
+            backdrop-filter: blur(12px) saturate(1.3);
+            -webkit-backdrop-filter: blur(12px) saturate(1.3);
+            padding: 1.75rem 1.9rem;
+            height: 100%;
+            transition: background-color 0.55s var(--ease-theme), border-color 0.45s ease, box-shadow 0.45s ease, transform 0.4s var(--ease);
+        }
+        /* Luminous rim highlight */
+        .glass-card::before {
+            content: '';
+            position: absolute; top: 0; left: 12%; right: 12%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--rim), transparent);
+            opacity: 0.7;
+            pointer-events: none;
+        }
+        /* Cursor spotlight (position set by JS through --mx / --my) */
+        .glass-card::after,
+        .project-card::after {
+            content: '';
+            position: absolute; inset: 0;
+            border-radius: inherit;
+            pointer-events: none;
+            opacity: 0;
+            z-index: 2;
+            background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), var(--spot), transparent 62%);
+            transition: opacity 0.4s ease;
         }
 
         /* ============================================================
            HERO
            ============================================================ */
         #hero {
-            min-height: 80vh;
+            min-height: 88vh;
             display: flex; align-items: center; justify-content: center;
-            text-align: center; padding-top: 60px;
+            text-align: center; padding: 100px 0 60px;
             position: relative; overflow: hidden;
         }
         #hero .container { position: relative; z-index: 1; }
 
-        /* Floating colour orbs behind hero */
+        /* Geospatial ambient backdrop: latitude / longitude grid, parallel arcs, drifting orbs */
         .hero-orbs { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+        .hero-orbs::before {
+            content: '';
+            position: absolute; inset: -64px 0 0 0;
+            background-image:
+                linear-gradient(var(--grid-line) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+            background-size: 64px 64px;
+            -webkit-mask-image: radial-gradient(ellipse 70% 62% at 50% 46%, #000 18%, transparent 74%);
+            mask-image: radial-gradient(ellipse 70% 62% at 50% 46%, #000 18%, transparent 74%);
+            animation: gridDrift 26s linear infinite;
+            will-change: transform;
+        }
+        .hero-orbs::after {
+            content: '';
+            position: absolute; inset: 0;
+            background: repeating-radial-gradient(circle at 50% 135%, transparent 0 78px, var(--grid-line) 78px 79px);
+            -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 100%, #000 10%, transparent 70%);
+            mask-image: radial-gradient(ellipse 80% 70% at 50% 100%, #000 10%, transparent 70%);
+            animation: ringPulse 9s ease-in-out infinite;
+        }
         .orb {
             position: absolute; border-radius: 50%;
-            filter: blur(72px); opacity: 0.09;
+            filter: blur(72px); opacity: var(--orb-opacity);
             animation: drift ease-in-out infinite;
+            will-change: transform;
         }
-        .orb-1 { width: 380px; height: 380px; background: var(--primary-color);  top: -8%;  left: -6%;  animation-duration: 14s; }
-        .orb-2 { width: 260px; height: 260px; background: var(--secondary-color); top: 38%;  right: -4%; animation-duration: 19s; animation-delay: -7s;  }
-        .orb-3 { width: 220px; height: 220px; background: #818cf8;               bottom: 2%; left: 42%;  animation-duration: 16s; animation-delay: -4s;  }
-        .orb-4 { width: 190px; height: 190px; background: var(--primary-color);  top: 22%;  right: 26%; animation-duration: 22s; animation-delay: -11s; }
+        .orb-1 { width: 400px; height: 400px; background: var(--primary-color);   top: -9%;  left: -6%;  animation-duration: 15s; }
+        .orb-2 { width: 280px; height: 280px; background: var(--accent-2);        top: 38%;  right: -4%; animation-duration: 20s; animation-delay: -7s;  }
+        .orb-3 { width: 240px; height: 240px; background: var(--secondary-color); bottom: 2%; left: 42%;  animation-duration: 17s; animation-delay: -4s;  }
+        .orb-4 { width: 200px; height: 200px; background: var(--primary-color);   top: 22%;  right: 26%; animation-duration: 23s; animation-delay: -11s; }
 
-        /* Staggered hero text entrance */
-        .hero-text h1    { font-size: 3rem; line-height: 1.1; margin-bottom: 0.5rem;
-                           animation: heroFadeUp 0.85s cubic-bezier(0.25,0.46,0.45,0.94) 0.1s  both; }
-        .hero-text h2    { font-size: 1.4rem; color: var(--secondary-color); margin-bottom: 1rem; min-height: 1.8em;
-                           animation: heroFadeUp 0.85s cubic-bezier(0.25,0.46,0.45,0.94) 0.35s both; }
-        .hero-text p     { max-width: 700px; margin: 0 auto 1.5rem auto; font-size: 1rem;
-                           animation: heroFadeUp 0.85s cubic-bezier(0.25,0.46,0.45,0.94) 0.6s  both; }
-        .hero-text .btn-wrap { animation: heroFadeUp 0.85s cubic-bezier(0.25,0.46,0.45,0.94) 0.85s both; display: inline-block; }
+        /* Choreographed hero entrance */
+        .hero-text h1 {
+            font-size: 3.2rem; line-height: 1.08; letter-spacing: -0.02em; font-weight: 700;
+            margin-bottom: 0.6rem;
+            background: var(--grad-h1);
+            -webkit-background-clip: text; background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: heroFadeUp 1s var(--ease) 0.10s both;
+        }
+        .hero-text h2 {
+            font-size: 1.4rem; font-weight: 500; color: var(--secondary-color);
+            margin-bottom: 1.1rem; min-height: 1.8em;
+            animation: heroFadeUp 1s var(--ease) 0.30s both;
+        }
+        .hero-text p {
+            max-width: 700px; margin: 0 auto 1.7rem auto; font-size: 1.02rem;
+            animation: heroFadeUp 1s var(--ease) 0.50s both;
+        }
+        .hero-text .btn-wrap { display: inline-block; animation: heroFadeUp 1s var(--ease) 0.70s both; }
 
-        /* Typewriter cursor */
         .cursor {
             display: inline-block;
             width: 2px; height: 1em;
             background: var(--secondary-color);
-            margin-left: 2px;
+            margin-left: 3px;
             vertical-align: middle;
             animation: blink 0.75s step-end infinite;
         }
 
-        /* Contact button */
+        /* Buttons — lift, glow, magnetic pull + ripple */
         .btn {
+            position: relative; overflow: hidden;
             display: inline-block;
-            padding: 8px 25px; margin: 5px;
-            border: 1px solid var(--primary-color); color: var(--primary-color);
-            text-decoration: none; border-radius: 50px; font-weight: 600; font-size: 0.9rem;
-            transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
-            animation: pulseGlow 2.6s ease-in-out 1.8s infinite;
+            padding: 10px 28px; margin: 5px;
+            border: 1px solid var(--primary-color); color: var(--link-color);
+            background: var(--pill-bg);
+            text-decoration: none; border-radius: 50px; font-weight: 600; font-size: 0.9rem; letter-spacing: 0.02em;
+            transform: translate(var(--tx, 0px), var(--ty, 0px));
+            transition: background-color 0.35s ease, color 0.35s ease, transform 0.35s var(--ease), box-shadow 0.35s ease, border-color 0.35s ease;
+            animation: pulseGlow 2.8s ease-in-out 1.8s infinite;
         }
         .btn:hover {
-            background: var(--primary-color); color: #000;
-            transform: translateY(-2px);
+            background: var(--primary-color); color: var(--btn-hover-fg);
+            transform: translate(var(--tx, 0px), calc(var(--ty, 0px) - 3px));
+            box-shadow: 0 10px 28px var(--rim);
             animation: none;
+        }
+        .ripple {
+            position: absolute; border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.55), rgba(255,255,255,0) 70%);
+            transform: scale(0); opacity: 0.8;
+            animation: ripple 0.65s ease-out forwards;
+            pointer-events: none;
         }
 
         /* ============================================================
@@ -307,244 +507,364 @@
            ============================================================ */
         .about-grid {
             display: grid;
-            grid-template-columns: 280px 1fr; gap: 2rem; align-items: start;
+            grid-template-columns: 280px 1fr; gap: 2.2rem; align-items: start;
         }
         .about-photo {
             width: 100%; height: auto; object-fit: cover;
-            border-radius: 8px; border: 1px solid var(--glass-border);
-            padding: 10px; background: rgba(255,255,255,0.05);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            animation: photoFloat 4s ease-in-out infinite;
-            transition: box-shadow 0.3s ease, border-color 0.3s ease;
+            border-radius: 16px; border: 1px solid var(--glass-border);
+            padding: 8px; background: var(--pill-bg);
+            box-shadow: 0 18px 40px rgba(2, 6, 23, 0.28), 0 0 0 1px var(--pill-border);
+            animation: photoFloat 5s ease-in-out infinite;
+            transition: box-shadow 0.4s ease, border-color 0.4s ease, background-color 0.45s ease;
         }
-        .info-list { display: flex; flex-direction: column; gap: 0.8rem; margin-top: 1rem; }
-        .info-item { display: flex; align-items: center; gap: 10px; font-size: 0.95rem; transition: color 0.3s ease; }
-        .info-item i { color: var(--primary-color); width: 20px; text-align: center; transition: color 0.3s ease; }
+        .about-photo:hover { box-shadow: 0 22px 52px var(--rim), 0 0 0 1px var(--primary-color); }
+        .info-list { display: flex; flex-direction: column; gap: 0.7rem; margin-top: 1.1rem; }
+        .info-item { display: flex; align-items: center; gap: 12px; font-size: 0.95rem; color: var(--text-muted); }
+        .info-item i {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 34px; height: 34px; border-radius: 50%;
+            color: var(--link-color);
+            background: var(--pill-bg); border: 1px solid var(--pill-border);
+            font-size: 0.85rem;
+            transition: color 0.45s ease, background-color 0.45s ease, border-color 0.45s ease;
+        }
 
         /* ============================================================
-           EXPERIENCE
+           EXPERIENCE — timeline
            ============================================================ */
         .exp-item {
-            border-left: 2px solid var(--primary-color);
-            padding-left: 1rem; margin-bottom: 1rem;
             position: relative;
-            transition: border-color 0.3s ease;
+            border-left: 2px solid var(--line-strong);
+            padding: 0.2rem 0 0.35rem 1.5rem; margin-bottom: 1.7rem;
+            transition: border-color 0.4s ease;
         }
-        /* Animated timeline dot */
+        .exp-item:last-child { margin-bottom: 0; }
         .exp-item::before {
             content: '';
             position: absolute;
-            left: -7px; top: 7px;
-            width: 10px; height: 10px;
+            left: -8px; top: 0.6rem;
+            width: 14px; height: 14px;
             border-radius: 50%;
             background: var(--primary-color);
-            animation: dotPulse 2s ease-in-out infinite;
-            transition: background 0.3s ease;
+            border: 3px solid var(--bg-base);
+            animation: dotPulse 2.4s ease-in-out infinite;
+            transition: background-color 0.45s ease, border-color 0.55s var(--ease-theme);
         }
-        .exp-date { font-size: 0.85rem; color: var(--secondary-color); font-weight: 600; transition: color 0.3s ease; }
-        .exp-course { font-size: 0.88rem; color: var(--text-muted); margin: 0.15rem 0 0.1rem; transition: color 0.3s ease; }
+        .exp-item::after {
+            content: '';
+            position: absolute; inset: -4px -6px -4px 0;
+            z-index: -1;
+            border-radius: 0 12px 12px 0;
+            background: linear-gradient(90deg, var(--pill-bg), transparent 75%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+        }
+        .exp-item:hover { border-left-color: var(--primary-color); }
+        .exp-item:hover::after { opacity: 1; }
+        .exp-item ul { padding-left: 1.15rem; margin: 0.4rem 0 0.2rem; }
+        .exp-item li { margin-bottom: 0.25rem; }
+        .exp-item li::marker { color: var(--primary-color); }
+
+        .exp-date {
+            display: inline-block;
+            margin: 0.3rem 0 0.5rem;
+            padding: 2px 13px;
+            font-size: 0.78rem; font-weight: 600; letter-spacing: 0.03em;
+            color: var(--meta-color);
+            background: var(--pill-bg);
+            border: 1px solid var(--pill-border);
+            border-radius: 999px;
+        }
+        .exp-course { font-size: 0.9rem; color: var(--text-muted); margin: 0.2rem 0 0.15rem; }
 
         /* ============================================================
-           SPLIT & LIST GRIDS
+           LIST ITEMS (education, publications, conferences, ECS, certifications)
            ============================================================ */
-        .split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
         .list-item {
-            margin-bottom: 1rem; padding-bottom: 0.5rem;
-            border-bottom: 1px solid var(--glass-border);
-            transition: border-color 0.3s ease;
+            position: relative;
+            margin-bottom: 1.1rem; padding: 0.3rem 0 1rem 1.15rem;
+            border-bottom: 1px solid var(--divider);
+            transition: border-color 0.45s ease;
         }
-        .list-item:last-child { border-bottom: none; margin-bottom: 0; }
+        .list-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0.3rem; }
+        .list-item::before {
+            content: '';
+            position: absolute; left: 0; top: 0.5rem; bottom: 1rem;
+            width: 3px; border-radius: 3px;
+            background: linear-gradient(to bottom, var(--primary-color), var(--accent-2));
+            opacity: 0.32;
+            transform: scaleY(0.55); transform-origin: top;
+            transition: opacity 0.35s ease, transform 0.5s var(--ease);
+            pointer-events: none;
+        }
+        .list-item:last-child::before { bottom: 0.3rem; }
+        .list-item:hover::before { opacity: 1; transform: scaleY(1); }
 
         /* ============================================================
-           PUBLICATIONS
+           PUBLICATIONS & LINKS
            ============================================================ */
         .pub-meta {
-            display: flex; flex-wrap: wrap; gap: 15px;
-            margin-bottom: 10px; font-size: 0.9rem; color: var(--secondary-color);
-            transition: color 0.3s ease;
+            display: flex; flex-wrap: wrap; gap: 8px 16px;
+            margin-bottom: 10px; font-size: 0.9rem; color: var(--meta-color);
         }
-        .pub-meta span { display: flex; align-items: center; gap: 6px; }
+        .pub-meta span { display: flex; align-items: center; gap: 7px; color: var(--meta-color); }
+        .pub-meta i { color: var(--link-color); }
         .pub-abstract {
             font-size: 0.9rem; margin-bottom: 1rem;
             display: -webkit-box; -webkit-line-clamp: 3;
             -webkit-box-orient: vertical; overflow: hidden;
         }
+        .pub-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 0.4rem; }
         .pub-links a {
-            color: var(--primary-color); font-size: 0.85rem;
-            text-decoration: none; font-weight: 600;
-            transition: color 0.3s ease, text-decoration 0.3s ease;
+            position: relative; overflow: hidden;
+            display: inline-flex; align-items: center; gap: 7px;
+            padding: 4px 13px;
+            color: var(--link-color); font-size: 0.82rem; font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--pill-border);
+            background: var(--pill-bg);
+            border-radius: 999px;
+            transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, transform 0.3s var(--ease), box-shadow 0.3s ease;
         }
-        .pub-links a:hover { text-decoration: underline; }
+        .pub-links a:hover {
+            background: var(--primary-color); border-color: var(--primary-color);
+            color: var(--btn-hover-fg);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px var(--rim);
+        }
+        .pub-links a i.fa-external-link-alt { font-size: 0.7em; transition: transform 0.35s var(--ease); }
+        .pub-links a:hover i.fa-external-link-alt { transform: translate(3px, -3px); }
 
         /* ============================================================
            PROJECTS
            ============================================================ */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 1.5rem;
-        }
+        .projects-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
         .project-card {
+            position: relative;
             background: var(--glass-bg);
-            border-radius: 12px;
+            border-radius: 16px;
             border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
             overflow: hidden;
             height: 100%;
             display: flex; flex-direction: column;
             padding: 0;
-            transition: transform 0.4s ease, border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+            transition: background-color 0.55s var(--ease-theme), border-color 0.45s ease, box-shadow 0.45s ease, transform 0.4s var(--ease);
         }
-        .project-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--primary-color);
-            box-shadow: 0 12px 35px rgba(34, 211, 238, 0.12);
+        /* gradient caption fade over the image on hover */
+        .project-card::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0; height: 180px;
+            background: var(--img-fade);
+            opacity: 0;
+            z-index: 1;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
         }
+        .project-card:hover::before { opacity: 1; }
         .project-img {
             width: 100%; height: 180px; object-fit: cover;
             border-bottom: 1px solid var(--glass-border);
-            transition: transform 0.5s ease;
+            transition: transform 0.7s var(--ease);
         }
-        /* Image zoom on card hover */
-        .project-card:hover .project-img { transform: scale(1.08); }
-
-        .project-content { padding: 1.2rem; flex-grow: 1; }
-        .project-content h3 { font-size: 1.15rem; margin-bottom: 0.5rem; }
+        .project-card:hover .project-img { transform: scale(1.09); }
+        .project-content { position: relative; padding: 1.2rem; flex-grow: 1; }
+        .project-content::before {
+            content: '';
+            position: absolute; top: 0; left: 1.2rem; right: 1.2rem; height: 2px;
+            background: var(--grad-title);
+            transform: scaleX(0); transform-origin: left;
+            transition: transform 0.6s var(--ease);
+        }
+        .project-card:hover .project-content::before { transform: scaleX(1); }
+        .project-content h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
 
         /* ============================================================
-           SKILLS  (items animated in by JS)
+           SKILLS
            ============================================================ */
-        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; }
         .skill-list { list-style: none; padding-left: 0; }
         .skill-list li {
-            margin-bottom: 0.4rem;
-            display: flex; align-items: center; gap: 8px;
-            transition: opacity 0.4s ease, transform 0.4s ease, color 0.3s ease;
+            margin-bottom: 0.5rem;
+            display: flex; align-items: flex-start; gap: 9px;
+            transition: opacity 0.45s ease, transform 0.45s var(--ease), color 0.45s ease;
         }
-        .skill-list li::before { content: '•'; color: var(--primary-color); font-weight: bold; transition: color 0.3s ease; }
+        .skill-list li::before {
+            content: ''; flex: 0 0 7px; height: 7px; margin-top: 0.5em;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-2));
+            box-shadow: 0 0 8px var(--rim);
+        }
+
+        /* ============================================================
+           HOVER & INTERACTION STATES  (after .reveal on purpose)
+           ============================================================ */
+        .glass-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary-color);
+            box-shadow: var(--glass-hover);
+        }
+        .project-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--primary-color);
+            box-shadow: var(--glass-hover);
+        }
+        .glass-card:hover::after,
+        .project-card:hover::after { opacity: 1; }
+        /* 3D micro-tilt (--rx / --ry written by JS, desktop pointers only) */
+        .glass-card.settled:hover,
+        .project-card.settled:hover {
+            transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px);
+        }
 
         /* ============================================================
            FOOTER / CONTACT
            ============================================================ */
         footer {
-            background: var(--nav-bg); padding: 2rem 0;
-            text-align: center; border-top: 1px solid var(--glass-border);
-            transition: background 0.3s ease;
+            position: relative;
+            background: var(--nav-bg);
+            padding: 3.2rem 0 2.4rem;
+            text-align: center;
+            border-top: 1px solid var(--glass-border);
+            backdrop-filter: blur(14px) saturate(1.4);
+            -webkit-backdrop-filter: blur(14px) saturate(1.4);
+            transition: background-color 0.55s var(--ease-theme), border-color 0.45s ease;
+        }
+        footer::before {
+            content: '';
+            position: absolute; top: -1px; left: 20%; right: 20%; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary-color), var(--accent-2), transparent);
+            opacity: 0.8;
+        }
+        footer h2 {
+            font-size: 1.5rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+            background: var(--grad-title);
+            -webkit-background-clip: text; background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
         .social-icons {
             display: flex; justify-content: center;
-            gap: 0.8rem; margin-bottom: 1rem; flex-wrap: wrap;
+            gap: 0.8rem; margin-bottom: 1.2rem; flex-wrap: wrap;
         }
         .social-btn {
-            display: inline-flex; width: 40px; height: 40px; border-radius: 50%;
-            background: var(--glass-bg); color: var(--text-color);
+            position: relative; overflow: hidden;
+            display: inline-flex; width: 42px; height: 42px; border-radius: 50%;
+            background: var(--pill-bg); color: var(--text-color);
             align-items: center; justify-content: center;
-            margin: 0 5px; text-decoration: none;
-            border: 1px solid var(--glass-border); font-size: 1.2rem;
-            transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+            margin: 0 4px; text-decoration: none;
+            border: 1px solid var(--pill-border); font-size: 1.15rem;
+            transition: background-color 0.35s ease, color 0.35s ease, transform 0.4s var(--ease), box-shadow 0.35s ease, border-color 0.35s ease;
         }
         .social-btn:hover {
-            background: var(--primary-color); color: #000;
+            background: var(--primary-color); color: var(--btn-hover-fg);
+            border-color: var(--primary-color);
             transform: translateY(-6px) rotate(8deg);
-            box-shadow: 0 8px 22px rgba(34, 211, 238, 0.35);
+            box-shadow: 0 12px 26px var(--rim);
         }
 
         /* ============================================================
-           RESPONSIVE — tablet (≤992px)
+           RESPONSIVE
            ============================================================ */
+        @media (min-width: 600px)  { .projects-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 900px)  { .projects-grid { grid-template-columns: repeat(3, 1fr); } }
+        @media (min-width: 1100px) { .projects-grid { grid-template-columns: repeat(5, 1fr); gap: 1.1rem; } }
+
         @media (max-width: 992px) {
-            .hero-text h1 { font-size: 2.5rem; }
+            .hero-text h1 { font-size: 2.6rem; }
             .section-title { font-size: 1.8rem; }
-            .projects-grid { grid-template-columns: repeat(2, 1fr); }
         }
 
-        @media (min-width: 1024px) {
-            .projects-grid { grid-template-columns: repeat(5, 1fr); }
-        }
-
-        /* ============================================================
-           RESPONSIVE — mobile menu (≤768px)
-           ============================================================ */
-        @media (max-width: 768px) {
-            /* Hide orbs on mobile for performance */
-            .hero-orbs { display: none; }
-
+        /* Mobile drawer navigation */
+        @media (max-width: 1000px) {
             .nav-links {
                 position: fixed;
-                top: 0; right: -55%;
-                width: 50%; max-width: 250px; height: 100vh;
-                background: var(--nav-bg);
+                top: 0; right: 0;
+                width: 58%; max-width: 270px; height: 100vh;
+                background: var(--nav-bg-scrolled);
                 flex-direction: column;
-                justify-content: flex-start; align-items: flex-start;
-                padding-top: 70px; padding-left: 0;
-                transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-                backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+                justify-content: flex-start; align-items: stretch;
+                padding-top: 84px; gap: 0;
+                transform: translateX(110%);
+                visibility: hidden;
+                transition: transform 0.55s var(--ease), visibility 0s linear 0.55s, background-color 0.55s var(--ease-theme);
+                backdrop-filter: blur(22px) saturate(1.5);
+                -webkit-backdrop-filter: blur(22px) saturate(1.5);
                 z-index: 999;
                 border-left: 1px solid var(--glass-border);
-                box-shadow: -5px 0 30px rgba(0,0,0,0.5);
-                gap: 0;
+                box-shadow: -10px 0 40px rgba(0, 0, 0, 0.35);
             }
-            .nav-links.active { right: 0; }
-
-            .nav-links li {
-                margin: 0; width: 100%;
-                opacity: 0; transform: translateX(20px);
-                animation: fadeSide 0.5s forwards;
-                border-bottom: 1px solid var(--glass-border);
+            .nav-links.active {
+                transform: translateX(0);
+                visibility: visible;
+                transition: transform 0.55s var(--ease), visibility 0s linear 0s, background-color 0.55s var(--ease-theme);
             }
+            .nav-links li { margin: 0; width: 100%; border-bottom: 1px solid var(--divider); }
             .nav-links li:last-child { border-bottom: none; }
-
-            .nav-links.active li:nth-child(1) { animation-delay: 0.1s; }
-            .nav-links.active li:nth-child(2) { animation-delay: 0.2s; }
-            .nav-links.active li:nth-child(3) { animation-delay: 0.3s; }
-            .nav-links.active li:nth-child(4) { animation-delay: 0.4s; }
-            .nav-links.active li:nth-child(5) { animation-delay: 0.5s; }
-            .nav-links.active li:nth-child(6) { animation-delay: 0.6s; }
-            .nav-links.active li:nth-child(7) { animation-delay: 0.7s; }
-            .nav-links.active li:nth-child(8) { animation-delay: 0.8s; }
-            .nav-links.active li:nth-child(9) { animation-delay: 0.9s; }
+            .nav-links.active li { animation: fadeSide 0.55s var(--ease) both; }
+            .nav-links.active li:nth-child(1) { animation-delay: 0.08s; }
+            .nav-links.active li:nth-child(2) { animation-delay: 0.14s; }
+            .nav-links.active li:nth-child(3) { animation-delay: 0.20s; }
+            .nav-links.active li:nth-child(4) { animation-delay: 0.26s; }
+            .nav-links.active li:nth-child(5) { animation-delay: 0.32s; }
+            .nav-links.active li:nth-child(6) { animation-delay: 0.38s; }
+            .nav-links.active li:nth-child(7) { animation-delay: 0.44s; }
+            .nav-links.active li:nth-child(8) { animation-delay: 0.50s; }
+            .nav-links.active li:nth-child(9) { animation-delay: 0.56s; }
 
             .nav-links a {
                 font-size: 0.95rem; font-weight: 500;
-                padding: 10px 25px; display: block;
-                transition: all 0.3s ease; text-align: left;
+                padding: 12px 26px; border-radius: 0;
+                text-align: left;
+                transition: color 0.3s ease, background-color 0.3s ease, padding-left 0.3s ease, box-shadow 0.3s ease;
             }
-            .nav-links a:hover {
-                background: rgba(34, 211, 238, 0.1);
-                color: var(--primary-color);
-                padding-left: 35px;
+            .nav-links a:hover,
+            .nav-links a.active {
+                background: var(--pill-bg);
+                color: var(--link-color);
+                padding-left: 34px;
                 box-shadow: inset 4px 0 0 var(--primary-color);
-                text-shadow: 0 0 10px rgba(34, 211, 238, 0.3);
             }
-            /* Hide the ::after underline on mobile nav links */
-            .nav-links a::after { display: none; }
-
-            .menu-toggle { display: block; z-index: 1001; }
-
-            .about-grid,
-            .split-grid { grid-template-columns: 1fr; }
-            .projects-grid { grid-template-columns: 1fr; }
-
-            .hero-text h1 { font-size: 2rem; }
-            .hero-text h2 { font-size: 1.2rem; }
-            .section-title { font-size: 1.5rem; }
-
-            .about-photo-wrapper { text-align: center; margin-bottom: 1.5rem; }
-            .about-photo { max-width: 320px; }
-            .glass-card { padding: 1.2rem; }
-            .background-container { background-attachment: scroll; }
-
-            .pub-meta { flex-direction: column; gap: 8px; }
-            .pub-meta span { display: flex; align-items: flex-start; gap: 10px; text-align: left; line-height: 1.5; }
+            .nav-indicator { display: none; }
+            .menu-toggle { display: grid; z-index: 1001; }
         }
 
-        /* ============================================================
-           RESPONSIVE — small mobile (≤480px)
-           ============================================================ */
+        @media (max-width: 768px) {
+            .hero-orbs .orb { display: none; }
+            .hero-orbs::before { animation: none; }
+            .about-grid { grid-template-columns: 1fr; }
+            .hero-text h1 { font-size: 2.1rem; }
+            .hero-text h2 { font-size: 1.2rem; }
+            .section-title { font-size: 1.5rem; letter-spacing: 0.1em; }
+            .about-photo-wrapper { text-align: center; margin-bottom: 1.5rem; }
+            .about-photo { max-width: 320px; }
+            .glass-card { padding: 1.25rem 1.1rem; }
+            .background-container { background-attachment: scroll; }
+            .pub-meta { flex-direction: column; gap: 8px; }
+            .pub-meta span { display: flex; align-items: flex-start; gap: 10px; text-align: left; line-height: 1.5; }
+            section { padding: 32px 0; }
+        }
+
         @media (max-width: 480px) {
-            .hero-text h1 { font-size: 1.8rem; }
-            .btn { width: 100%; margin: 5px 0; text-align: center; }
-            .social-icons { gap: 3px; flex-wrap: nowrap; justify-content: center; }
-            .social-btn { width: 30px; height: 30px; font-size: 0.9rem; margin: 0 1px; }
+            .hero-text h1 { font-size: 1.85rem; }
+            .hero-text .btn-wrap { display: block; }
+            .btn { display: block; width: 100%; margin: 6px 0; text-align: center; }
+            .social-icons { gap: 3px; }
+            .social-btn { width: 36px; height: 36px; font-size: 1rem; margin: 0 1px; }
+        }
+
+        /* Accessibility — respect reduced-motion preferences */
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                transition-delay: 0s !important;
+            }
+            .hero-orbs { display: none; }
+            .reveal { opacity: 1 !important; transform: none !important; }
+            .glass-card.settled:hover, .project-card.settled:hover { transform: none !important; }
         }
     </style>
 </head>
@@ -567,7 +887,7 @@
             <ul class="nav-links">
                 <li><a href="#about"              onclick="toggleMenu()">About Me</a></li>
                 <li><a href="#experience"         onclick="toggleMenu()">Work Experience</a></li>
-                <li><a href="#education-training" onclick="toggleMenu()">Edu &amp; Training</a></li>
+                <li><a href="#education"          onclick="toggleMenu()">Education</a></li>
                 <li><a href="#publications"       onclick="toggleMenu()">Publications</a></li>
                 <li><a href="#projects"           onclick="toggleMenu()">Projects</a></li>
                 <li><a href="#skills"             onclick="toggleMenu()">Skills</a></li>
@@ -735,67 +1055,28 @@
     </section>
 
     <!-- ══════════════════════════════════════════════════════════════
-         EDUCATION & TRAINING
+         EDUCATION
          ══════════════════════════════════════════════════════════════ -->
-    <section id="education-training">
+    <section id="education">
         <div class="container">
-            <div class="split-grid">
-
-                <div class="glass-card">
-                    <h2 class="section-title" style="font-size:1.5rem; text-align:left;">
-                        <i class="fas fa-graduation-cap"></i> Education
-                    </h2>
-                    <div class="list-item">
-                        <h3>Bachelor of Science (Geography &amp; Environmental Studies)</h3>
-                        <h4>University of Rajshahi</h4>
-                        <p>2023 &ndash; Present</p>
-                    </div>
-                    <div class="list-item">
-                        <h3>H.S.C (Science)</h3>
-                        <h4>BCIC College, Mirpur, Dhaka</h4>
-                        <p>Session: 2020-21 | Result: GPA 5.00</p>
-                    </div>
-                    <div class="list-item">
-                        <h3>S.S.C (Science)</h3>
-                        <h4>Monipur Uchcha Vidyalaya and College</h4>
-                        <p>Session: 2019-20 | Result: GPA 5.00</p>
-                    </div>
+            <h2 class="section-title">Education</h2>
+            <div class="glass-card">
+                <div class="list-item">
+                    <h3>Bachelor of Science (B.Sc.) in Geography &amp; Environmental Studies</h3>
+                    <h4>University of Rajshahi, Rajshahi, Bangladesh</h4>
+                    <p>2023 &ndash; Present</p>
                 </div>
-
-                <div class="glass-card">
-                    <h2 class="section-title" style="font-size:1.5rem; text-align:left;">
-                        <i class="fas fa-chalkboard-teacher"></i> Training
-                    </h2>
-                    <div class="list-item">
-                        <h3>Professional Training on GIS Basic to Advance</h3>
-                        <h4>Bangladesh Green Environmental Research Centre (BGERC)</h4>
-                        <p>1 Mar 2024 &ndash; Present</p>
-                    </div>
-                    <div class="list-item">
-                        <h3>Training on Understanding Climate Policy: UNFCCC to Paris Agreement</h3>
-                        <h4>Organised by Bangladesh Youth Climate School &amp; Brighters Society of Bangladesh</h4>
-                        <p>2026</p>
-                        <div class="pub-links">
-                            <a href="https://drive.google.com/file/d/1AXjD6L5sKvyLiUdam8b9CGXaV62kZqLV/view?usp=drive_link" target="_blank" rel="noopener noreferrer">View Certificate <i class="fas fa-external-link-alt"></i></a>
-                        </div>
-                    </div>
-                    <div class="list-item">
-                        <h3>Application of Drone Data Acquisition &amp; Processing</h3>
-                        <h4>Bangladesh Green Environmental Research Center (ID: B-D2-105-2025)</h4>
-                        <p>2025</p>
-                        <div class="pub-links">
-                            <a href="https://drive.google.com/file/d/1q_rp7Y2PG9ZYey3im2bDmnnba0zlYLgZ/view?usp=drive_link" target="_blank" rel="noopener noreferrer">View Certificate <i class="fas fa-external-link-alt"></i></a>
-                        </div>
-                    </div>
-                    <div class="list-item">
-                        <h3>Workshop on &ldquo;Careers on Climate Change&rdquo;</h3>
-                        <h4>Organised by Bangladesh Youth Climate School in collaboration with Brighters</h4>
-                        <p>23 Dec 2023</p>
-                    </div>
+                <div class="list-item">
+                    <h3>Higher Secondary Certificate (H.S.C.) in Science</h3>
+                    <h4>BCIC College, Mirpur, Dhaka</h4>
+                    <p>Session: 2020&ndash;21 | Result: GPA 5.00</p>
                 </div>
-
+                <div class="list-item">
+                    <h3>Secondary School Certificate (S.S.C.) in Science</h3>
+                    <h4>Monipur Uchcha Vidyalaya and College, Dhaka</h4>
+                    <p>Session: 2019&ndash;20 | Result: GPA 5.00</p>
+                </div>
             </div>
-
         </div>
     </section>
 
@@ -820,6 +1101,7 @@
                         <span><i class="fas fa-book-open"></i> <em>Preventive Veterinary Medicine</em>, 258, 107057 (2027) [SJR Q1]</span>
                     </div>
                     <div class="pub-links" style="display:flex; gap:15px; align-items:center;">
+                        <span style="font-size:0.85rem; color:var(--text-color);"><i class="fas fa-quote-right"></i> Cited by 0</span>
                         <a href="https://doi.org/10.1016/j.prevetmed.2026.107057" target="_blank" rel="noopener noreferrer">DOI Link <i class="fas fa-external-link-alt"></i></a>
                     </div>
                 </div>
@@ -1256,16 +1538,16 @@
                     <p>Save Climate Movement, Rajshahi</p>
                 </div>
                 <div class="list-item">
+                    <h4>Workshop on &ldquo;Careers on Climate Change&rdquo;</h4>
+                    <p>Organised by Bangladesh Youth Climate School in collaboration with Brighters | 23 Dec 2023</p>
+                </div>
+                <div class="list-item">
                     <h4>Participant: YouthMappers Bangladesh Summit 2023</h4>
                     <p>Held at Eastern University, Dhaka | 02 December 2023</p>
                 </div>
                 <div class="list-item">
                     <h4>Participant: Awareness Rally to Prevent Lead Pollution</h4>
                     <p>Organised by YouthNet Bangladesh in collaboration with UNICEF Bangladesh</p>
-                </div>
-                <div class="list-item">
-                    <h4>Active Participant: Workshop on &ldquo;Careers on Climate Change&rdquo;</h4>
-                    <p>Bangladesh Youth Climate School | 23 December 2023</p>
                 </div>
             </div>
 
@@ -1414,6 +1696,20 @@
                     </div>
                 </div>
                 <div class="list-item">
+                    <h3>Training on Understanding Climate Policy: UNFCCC to Paris Agreement</h3>
+                    <p>Organised by Bangladesh Youth Climate School &amp; Brighters Society of Bangladesh | 2026</p>
+                    <div class="pub-links" style="margin-top:6px;">
+                        <a href="https://drive.google.com/file/d/1AXjD6L5sKvyLiUdam8b9CGXaV62kZqLV/view?usp=drive_link" target="_blank" rel="noopener noreferrer">View Certificate <i class="fas fa-external-link-alt"></i></a>
+                    </div>
+                </div>
+                <div class="list-item">
+                    <h3>Application of Drone Data Acquisition &amp; Processing</h3>
+                    <p>Bangladesh Green Environmental Research Center (ID: B-D2-105-2025) | 2025</p>
+                    <div class="pub-links" style="margin-top:6px;">
+                        <a href="https://drive.google.com/file/d/1q_rp7Y2PG9ZYey3im2bDmnnba0zlYLgZ/view?usp=drive_link" target="_blank" rel="noopener noreferrer">View Certificate <i class="fas fa-external-link-alt"></i></a>
+                    </div>
+                </div>
+                <div class="list-item">
                     <h3>Machine Learning with Python (Level 1)</h3>
                     <p>Lead Academy (endorsed by UN Global Compact &amp; assured by Pearson) | Feb 2025</p>
                     <div class="pub-links">
@@ -1421,8 +1717,11 @@
                     </div>
                 </div>
                 <div class="list-item">
-                    <h3>Fundamental GIS Course</h3>
-                    <p>Bangladesh Green Environmental Research Center | ID: BGERC-05008</p>
+                    <h3>Professional Training on GIS Basic to Advance</h3>
+                    <p>Bangladesh Green Environmental Research Centre (BGERC) | ID: BGERC-05008 | Certificate Issue Date: 20 March, 2024</p>
+                    <div class="pub-links" style="margin-top:6px;">
+                        <a href="https://drive.google.com/file/d/1kBYiPsQG39-Pzs9FTwtOfqz7VeZJ5cLO/view?usp=drive_link" target="_blank" rel="noopener noreferrer">View Certificate <i class="fas fa-external-link-alt"></i></a>
+                    </div>
                 </div>
                 <div class="list-item">
                     <h3>The Impact of Space Flight on the Environment</h3>
@@ -1457,8 +1756,9 @@
          JAVASCRIPT
          ══════════════════════════════════════════════════════════════ -->
     <script>
-        /* ── Mobile menu toggle ── */
+        /* ── Mobile drawer toggle (also used by inline onclick handlers) ── */
         function toggleMenu() {
+            if (window.innerWidth > 1000) return;           // drawer only exists on small screens
             const nav  = document.querySelector('.nav-links');
             const icon = document.querySelector('.menu-toggle i');
             nav.classList.toggle('active');
@@ -1468,135 +1768,253 @@
             );
         }
 
-        /* ── Dark / Light theme toggle ── */
-        const themeBtn = document.getElementById('theme-toggle');
-        const themeIcon = themeBtn.querySelector('i');
-        if (localStorage.getItem('theme') === 'light') {
-            document.body.classList.add('light-mode');
-            themeIcon.classList.replace('fa-moon', 'fa-sun');
-        }
-        themeBtn.addEventListener('click', () => {
-            document.body.classList.toggle('light-mode');
-            const isLight = document.body.classList.contains('light-mode');
-            themeIcon.classList.replace(isLight ? 'fa-moon' : 'fa-sun', isLight ? 'fa-sun' : 'fa-moon');
-            localStorage.setItem('theme', isLight ? 'light' : 'dark');
-        });
+        (function () {
+            'use strict';
 
-        /* ── Typewriter — cycle through role titles ── */
-        const roles = [
-            'Researcher & GIS Trainer',
-            'GIS & Remote Sensing Specialist',
-            'Spatial Data Analyst',
-            'Environmental Science Researcher'
-        ];
-        let roleIdx = 0, charIdx = 0, deleting = false;
-        const typedEl = document.getElementById('typed-text');
+            const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const finePointer    = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+            const $  = (sel, ctx) => (ctx || document).querySelector(sel);
+            const $$ = (sel, ctx) => Array.from((ctx || document).querySelectorAll(sel));
 
-        function typeWriter() {
-            const current = roles[roleIdx];
-            typedEl.textContent = deleting
-                ? current.substring(0, --charIdx)
-                : current.substring(0, ++charIdx);
+            /* ── Day / Night theme toggle ──────────────────────────────
+               Night View shows the MOON  (click → Day View, icon becomes SUN)
+               Day   View shows the SUN   (click → Night View, icon becomes MOON) */
+            const themeBtn  = document.getElementById('theme-toggle');
+            const themeIcon = themeBtn.querySelector('i');
 
-            let delay = deleting ? 55 : 95;
-
-            if (!deleting && charIdx === current.length) {
-                delay = 1800;
-                deleting = true;
-            } else if (deleting && charIdx === 0) {
-                deleting = false;
-                roleIdx = (roleIdx + 1) % roles.length;
-                delay = 400;
+            function applyTheme(light, animate) {
+                document.body.classList.toggle('light-mode', light);
+                themeIcon.classList.remove(light ? 'fa-moon' : 'fa-sun');
+                themeIcon.classList.add(light ? 'fa-sun' : 'fa-moon');
+                const label = light ? 'Switch to Night View' : 'Switch to Day View';
+                themeBtn.setAttribute('aria-label', label);
+                themeBtn.setAttribute('title', label);
+                if (animate) {
+                    themeBtn.classList.remove('icon-swap');
+                    void themeBtn.offsetWidth;               // restart the rotate-scale animation
+                    themeBtn.classList.add('icon-swap');
+                }
             }
-            setTimeout(typeWriter, delay);
-        }
-        /* Start after hero entrance animation finishes */
-        setTimeout(typeWriter, 1200);
 
-        /* ── Nav: shrink on scroll + highlight active section ── */
-        const navEl       = document.querySelector('nav');
-        const navAnchors  = document.querySelectorAll('.nav-links a[href^="#"]');
-        const allSections = document.querySelectorAll('section[id], header[id]');
+            let storedTheme = null;
+            try { storedTheme = localStorage.getItem('theme'); } catch (e) {}
+            document.body.classList.add('theme-init');       // no transitions on first paint
+            applyTheme(storedTheme === 'light', false);
+            requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.remove('theme-init')));
 
-        window.addEventListener('scroll', () => {
-            navEl.classList.toggle('scrolled', window.scrollY > 60);
-
-            let current = '';
-            allSections.forEach(sec => {
-                if (window.scrollY >= sec.offsetTop - 130) current = sec.id;
+            themeBtn.addEventListener('click', () => {
+                const light = !document.body.classList.contains('light-mode');
+                applyTheme(light, true);
+                try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch (e) {}
             });
-            navAnchors.forEach(a => {
-                a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+
+            /* ── Typewriter — cycle through role titles ── */
+            const roles = [
+                'Researcher & GIS Trainer',
+                'GIS & Remote Sensing Specialist',
+                'Spatial Data Analyst',
+                'Environmental Science Researcher'
+            ];
+            let roleIdx = 0, charIdx = 0, deleting = false;
+            const typedEl = document.getElementById('typed-text');
+
+            function typeWriter() {
+                const current = roles[roleIdx];
+                typedEl.textContent = deleting
+                    ? current.substring(0, --charIdx)
+                    : current.substring(0, ++charIdx);
+
+                let delay = deleting ? 50 : 90;
+
+                if (!deleting && charIdx === current.length) {
+                    delay = 1800;
+                    deleting = true;
+                } else if (deleting && charIdx === 0) {
+                    deleting = false;
+                    roleIdx = (roleIdx + 1) % roles.length;
+                    delay = 400;
+                }
+                setTimeout(typeWriter, delay);
+            }
+            setTimeout(typeWriter, 1100);                    // after hero entrance choreography
+
+            /* ── Scroll progress bar (created here, fixed to top edge) ── */
+            const progress = document.createElement('div');
+            progress.className = 'scroll-progress';
+            progress.setAttribute('aria-hidden', 'true');
+            document.body.insertBefore(progress, document.body.firstChild);
+
+            /* ── Navigation: blur on scroll, active-section tracking, sliding pill ── */
+            const navEl       = $('nav');
+            const navList     = $('.nav-links');
+            const navAnchors  = $$('.nav-links a[href^="#"]');
+            const allSections = $$('section[id], header[id]');
+
+            const indicator = document.createElement('li');
+            indicator.className = 'nav-indicator';
+            indicator.setAttribute('aria-hidden', 'true');
+            navList.appendChild(indicator);
+
+            function moveIndicator() {
+                const active = $('.nav-links a.active');
+                if (!active || window.innerWidth <= 1000) { indicator.style.opacity = '0'; return; }
+                const a = active.getBoundingClientRect();
+                const l = navList.getBoundingClientRect();
+                indicator.style.width   = a.width + 'px';
+                indicator.style.transform = 'translateX(' + (a.left - l.left) + 'px)';
+                indicator.style.opacity = '1';
+            }
+
+            let currentId = null, ticking = false;
+            function update() {
+                ticking = false;
+                const y   = window.scrollY;
+                const max = document.documentElement.scrollHeight - window.innerHeight;
+                progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, Math.max(0, y / max)) : 0).toFixed(4) + ')';
+                navEl.classList.toggle('scrolled', y > 40);
+
+                let current = '';
+                allSections.forEach(sec => { if (y >= sec.offsetTop - 160) current = sec.id; });
+                if (current !== currentId) {
+                    currentId = current;
+                    navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+                    moveIndicator();
+                }
+            }
+            function requestUpdate() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+            window.addEventListener('scroll', requestUpdate, { passive: true });
+            let resizeTimer;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(() => { moveIndicator(); requestUpdate(); }, 120);
             });
-        }, { passive: true });
+            update();
 
-        /* ── Scroll-reveal with IntersectionObserver ── */
-        const revealObs = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (!entry.isIntersecting) return;
-                entry.target.classList.add('visible');
-                revealObs.unobserve(entry.target);
-            });
-        }, { threshold: 0.1 });
+            /* ── Scroll-reveal (IntersectionObserver) ──
+               --d sets the stagger delay; "settled" is added once the entrance is done
+               so hover / tilt transitions become instant and un-staggered. */
+            const revealObs = ('IntersectionObserver' in window)
+                ? new IntersectionObserver(entries => {
+                    entries.forEach(entry => {
+                        if (!entry.isIntersecting) return;
+                        const el = entry.target;
+                        el.classList.add('visible');
+                        revealObs.unobserve(el);
+                        const d = parseFloat(el.style.getPropertyValue('--d')) || 0;
+                        setTimeout(() => el.classList.add('settled'), (d + 0.9) * 1000);
+                    });
+                }, { threshold: 0, rootMargin: '0px 0px -6% 0px' })
+                : null;
 
-        /* Glass cards — fade up, staggered within each parent */
-        document.querySelectorAll('.glass-card').forEach((el, i) => {
-            el.classList.add('reveal');
-            el.style.transitionDelay = (i % 2 * 0.1) + 's';
-            revealObs.observe(el);
-        });
+            function reveal(el, kind, delay) {
+                if (prefersReduced) return;
+                el.classList.add('reveal');
+                if (kind) el.classList.add(kind);
+                el.style.setProperty('--d', delay.toFixed(2) + 's');
+                if (revealObs) revealObs.observe(el);
+                else el.classList.add('visible', 'settled');
+            }
 
-        /* Project cards — staggered left-to-right */
-        document.querySelectorAll('.project-card').forEach((el, i) => {
-            el.classList.add('reveal');
-            el.style.transitionDelay = (i * 0.1) + 's';
-            revealObs.observe(el);
-        });
+            $$('.section-title').forEach(el => reveal(el, null, 0));
+            $$('.glass-card').forEach((el, i) => reveal(el, 'scale-in', (i % 3) * 0.08));
+            $$('.project-card').forEach((el, i) => reveal(el, 'scale-in', i * 0.09));
+            $$('.exp-item').forEach((el, i) => reveal(el, 'from-left', (i % 8) * 0.10));
+            $$('.list-item').forEach((el, i) => reveal(el, i % 2 ? 'from-right' : 'from-left', (i % 5) * 0.07));
+            $$('.social-btn').forEach((el, i) => reveal(el, 'scale-in', i * 0.06));
 
-        /* Section titles */
-        document.querySelectorAll('.section-title').forEach(el => {
-            el.classList.add('reveal');
-            revealObs.observe(el);
-        });
-
-        /* Experience items — slide from left */
-        document.querySelectorAll('.exp-item').forEach((el, i) => {
-            el.classList.add('reveal', 'from-left');
-            el.style.transitionDelay = (i * 0.15) + 's';
-            revealObs.observe(el);
-        });
-
-        /* List items inside cards */
-        document.querySelectorAll('.list-item').forEach((el, i) => {
-            el.classList.add('reveal');
-            el.style.transitionDelay = (i % 5 * 0.08) + 's';
-            revealObs.observe(el);
-        });
-
-        /* Social buttons — staggered */
-        document.querySelectorAll('.social-btn').forEach((el, i) => {
-            el.classList.add('reveal');
-            el.style.transitionDelay = (i * 0.07) + 's';
-            revealObs.observe(el);
-        });
-
-        /* ── Skill list items — staggered cascade on card reveal ── */
-        const skillObs = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (!entry.isIntersecting) return;
-                entry.target.querySelectorAll('li').forEach((li, i) => {
+            /* ── Skill list items — staggered cascade when their card enters view ── */
+            const skillLists = $$('.skill-list');
+            if (!prefersReduced) {
+                skillLists.forEach(ul => $$('li', ul).forEach(li => {
                     li.style.opacity = '0';
                     li.style.transform = 'translateX(-18px)';
-                    setTimeout(() => {
-                        li.style.opacity = '1';
-                        li.style.transform = 'translateX(0)';
-                    }, i * 90);
-                });
-                skillObs.unobserve(entry.target);
+                }));
+            }
+            const skillObs = ('IntersectionObserver' in window)
+                ? new IntersectionObserver(entries => {
+                    entries.forEach(entry => {
+                        if (!entry.isIntersecting) return;
+                        $$('li', entry.target).forEach((li, i) => {
+                            setTimeout(() => {
+                                li.style.opacity = '1';
+                                li.style.transform = 'translateX(0)';
+                            }, 150 + i * 85);
+                        });
+                        skillObs.unobserve(entry.target);
+                    });
+                }, { threshold: 0.2 })
+                : null;
+            skillLists.forEach(ul => {
+                if (skillObs && !prefersReduced) skillObs.observe(ul);
+                else $$('li', ul).forEach(li => { li.style.opacity = '1'; li.style.transform = 'none'; });
             });
-        }, { threshold: 0.25 });
 
-        document.querySelectorAll('.skill-list').forEach(ul => skillObs.observe(ul));
+            /* ── Cursor spotlight + 3D micro-tilt on cards (desktop pointers only) ── */
+            if (finePointer && !prefersReduced) {
+                let activeCard = null, lastEvent = null, raf = 0;
+
+                function resetCard(card) {
+                    if (!card) return;
+                    card.style.setProperty('--rx', '0deg');
+                    card.style.setProperty('--ry', '0deg');
+                }
+                function paint() {
+                    raf = 0;
+                    if (!activeCard || !lastEvent) return;
+                    const r = activeCard.getBoundingClientRect();
+                    const x = lastEvent.clientX - r.left;
+                    const y = lastEvent.clientY - r.top;
+                    activeCard.style.setProperty('--mx', x + 'px');
+                    activeCard.style.setProperty('--my', y + 'px');
+                    if (r.height < 560) {                              // tall list cards only get the spotlight
+                        const amp = 6 * Math.min(1, 420 / Math.max(r.width, r.height));
+                        activeCard.style.setProperty('--ry', (((x / r.width) - 0.5) * amp).toFixed(2) + 'deg');
+                        activeCard.style.setProperty('--rx', ((0.5 - (y / r.height)) * amp).toFixed(2) + 'deg');
+                    }
+                }
+                document.addEventListener('mousemove', e => {
+                    const card = e.target.closest ? e.target.closest('.glass-card, .project-card') : null;
+                    if (card !== activeCard) { resetCard(activeCard); activeCard = card; }
+                    if (!card) return;
+                    lastEvent = e;
+                    if (!raf) raf = requestAnimationFrame(paint);
+                }, { passive: true });
+                document.addEventListener('mouseout', e => {
+                    if (!e.relatedTarget) { resetCard(activeCard); activeCard = null; }
+                });
+            }
+
+            /* ── Ripple on buttons / links, magnetic pull on hero CTAs ── */
+            $$('.btn, .pub-links a, .social-btn').forEach(el => {
+                el.addEventListener('click', e => {
+                    if (prefersReduced) return;
+                    const r = el.getBoundingClientRect();
+                    const size = Math.max(r.width, r.height) * 2;
+                    const cx = e.detail === 0 ? r.width / 2  : e.clientX - r.left;   // keyboard "click" → centre
+                    const cy = e.detail === 0 ? r.height / 2 : e.clientY - r.top;
+                    const dot = document.createElement('span');
+                    dot.className = 'ripple';
+                    dot.style.width = dot.style.height = size + 'px';
+                    dot.style.left = (cx - size / 2) + 'px';
+                    dot.style.top  = (cy - size / 2) + 'px';
+                    el.appendChild(dot);
+                    setTimeout(() => dot.remove(), 700);
+                });
+            });
+            if (finePointer && !prefersReduced) {
+                $$('.btn').forEach(btn => {
+                    btn.addEventListener('mousemove', e => {
+                        const r = btn.getBoundingClientRect();
+                        btn.style.setProperty('--tx', ((e.clientX - r.left - r.width / 2) * 0.16).toFixed(1) + 'px');
+                        btn.style.setProperty('--ty', ((e.clientY - r.top - r.height / 2) * 0.22).toFixed(1) + 'px');
+                    });
+                    btn.addEventListener('mouseleave', () => {
+                        btn.style.setProperty('--tx', '0px');
+                        btn.style.setProperty('--ty', '0px');
+                    });
+                });
+            }
+        })();
     </script>
 
 </body>
