@@ -411,35 +411,21 @@
            HERO
            ============================================================ */
         #hero {
-            min-height: 88vh;
-            display: flex; align-items: center; justify-content: center;
-            text-align: center; padding: 100px 0 60px;
-            position: relative; overflow: hidden;
+            min-height: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 88px 0 28px 0;
+            position: relative;
+            overflow: hidden;
+            background: transparent;
         }
+        #about { padding-top: 12px; }
         #hero .container { position: relative; z-index: 1; }
 
-        /* Geospatial ambient backdrop: latitude / longitude grid, parallel arcs, drifting orbs */
+        /* Ambient backdrop: soft drifting orbs only (no grid lines) */
         .hero-orbs { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
-        .hero-orbs::before {
-            content: '';
-            position: absolute; inset: -64px 0 0 0;
-            background-image:
-                linear-gradient(var(--grid-line) 1px, transparent 1px),
-                linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-            background-size: 64px 64px;
-            -webkit-mask-image: radial-gradient(ellipse 70% 62% at 50% 46%, #000 18%, transparent 74%);
-            mask-image: radial-gradient(ellipse 70% 62% at 50% 46%, #000 18%, transparent 74%);
-            animation: gridDrift 26s linear infinite;
-            will-change: transform;
-        }
-        .hero-orbs::after {
-            content: '';
-            position: absolute; inset: 0;
-            background: repeating-radial-gradient(circle at 50% 135%, transparent 0 78px, var(--grid-line) 78px 79px);
-            -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 100%, #000 10%, transparent 70%);
-            mask-image: radial-gradient(ellipse 80% 70% at 50% 100%, #000 10%, transparent 70%);
-            animation: ringPulse 9s ease-in-out infinite;
-        }
         .orb {
             position: absolute; border-radius: 50%;
             filter: blur(72px); opacity: var(--orb-opacity);
@@ -454,7 +440,7 @@
         /* Choreographed hero entrance */
         .hero-text h1 {
             font-size: 3.2rem; line-height: 1.08; letter-spacing: -0.02em; font-weight: 700;
-            margin-bottom: 0.6rem;
+            margin-bottom: 0.35rem;
             background: var(--grad-h1);
             -webkit-background-clip: text; background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -462,11 +448,11 @@
         }
         .hero-text h2 {
             font-size: 1.4rem; font-weight: 500; color: var(--secondary-color);
-            margin-bottom: 1.1rem; min-height: 1.8em;
+            margin-bottom: 0.65rem; min-height: 1.5em;
             animation: heroFadeUp 1s var(--ease) 0.30s both;
         }
         .hero-text p {
-            max-width: 700px; margin: 0 auto 1.7rem auto; font-size: 1.02rem;
+            max-width: 700px; margin: 0 auto 1.1rem auto; font-size: 1.02rem;
             animation: heroFadeUp 1s var(--ease) 0.50s both;
         }
         .hero-text .btn-wrap { display: inline-block; animation: heroFadeUp 1s var(--ease) 0.70s both; }
@@ -885,7 +871,7 @@
 
         @media (max-width: 768px) {
             .hero-orbs .orb { display: none; }
-            .hero-orbs::before { animation: none; }
+            #hero { padding: 76px 0 22px 0; }
             .about-grid { grid-template-columns: 1fr; }
             .hero-text h1 { font-size: 2.1rem; }
             .hero-text h2 { font-size: 1.2rem; }
@@ -941,7 +927,6 @@
         @media (max-width: 600px) {
             .container { padding-left: max(14px, env(safe-area-inset-left, 0px)); padding-right: max(14px, env(safe-area-inset-right, 0px)); }
             nav .container { padding: 0 0.4rem 0 1.1rem; }
-            #hero { min-height: 85vh; min-height: 85svh; }
             .section-title { letter-spacing: 0.06em; margin-bottom: 1.6rem; }
             .exp-item { padding-left: 1rem; margin-left: 6px; }
             .list-item { padding-left: 0.85rem; }
