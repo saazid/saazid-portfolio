@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Md Saazid Bin Saif | GIS & RS Enthusiast</title>
 
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -20,7 +20,7 @@
 
             /* NIGHT — Aerospace & Geospatial Midnight */
             --bg-base:         #050914;
-            --bg-overlay:      rgba(5, 9, 20, 0.88);
+            --bg-overlay:      rgba(5, 9, 20, 0.74);
             --glow-a:          rgba(34, 211, 238, 0.09);
             --glow-b:          rgba(52, 211, 153, 0.07);
             --text-color:      #f8fafc;
@@ -57,7 +57,7 @@
         body.light-mode {
             /* DAY — Editorial Daylight */
             --bg-base:         #f4f7fb;
-            --bg-overlay:      rgba(244, 247, 251, 0.90);
+            --bg-overlay:      rgba(244, 247, 251, 0.78);
             --glow-a:          rgba(2, 132, 199, 0.08);
             --glow-b:          rgba(13, 148, 136, 0.07);
             --text-color:      #0f172a;
@@ -130,6 +130,7 @@
             background-size: cover;
             background-repeat: no-repeat;
             background-attachment: fixed;
+            filter: contrast(120%);
         }
 
         .glass-overlay {
@@ -137,8 +138,8 @@
             top: 0; left: 0; width: 100%; height: 100%;
             z-index: -1;
             background-color: var(--bg-overlay);
-            backdrop-filter: blur(6px) saturate(1.1);
-            -webkit-backdrop-filter: blur(6px) saturate(1.1);
+            backdrop-filter: blur(2.5px) saturate(1.1);
+            -webkit-backdrop-filter: blur(2.5px) saturate(1.1);
             transition: background-color 0.55s var(--ease-theme);
         }
         .glass-overlay::before {
@@ -903,6 +904,66 @@
             .social-btn { width: 36px; height: 36px; font-size: 1rem; margin: 0 1px; }
         }
 
+        /* ============================================================
+           MOBILE & TOUCH
+           ============================================================ */
+        html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+        img { max-width: 100%; }
+        h1, h2, h3, h4, p, li, .info-item, .exp-date { overflow-wrap: break-word; }
+        .info-item { min-width: 0; overflow-wrap: anywhere; }
+        .info-item i { flex: 0 0 34px; }
+        .info-item a { color: inherit; text-decoration: none; }
+        .skills-grid { grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
+        button.menu-toggle { border: 0; background: transparent; font-family: inherit; }
+        .nav-backdrop { display: none; }
+        a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+        a:focus-visible, button:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 3px; }
+
+        @media (max-width: 1000px) {
+            nav { top: calc(10px + env(safe-area-inset-top, 0px)); }
+            nav.scrolled { top: calc(6px + env(safe-area-inset-top, 0px)); }
+            .nav-links {
+                width: min(82vw, 300px); max-width: none;
+                height: 100vh; height: 100dvh;
+                overflow-y: auto; overscroll-behavior: contain;
+                padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+            }
+            .nav-links li { flex-shrink: 0; }
+            .nav-links a { min-height: 46px; display: flex; align-items: center; }
+            .menu-toggle, #theme-toggle { width: 44px; height: 44px; }
+            .nav-backdrop.show { display: block; position: fixed; top: -20px; left: -50vw; width: 200vw; height: 120vh; background: rgba(2, 6, 23, 0.5); z-index: 998; }
+            html.menu-open { overflow: hidden; }
+        }
+
+        @media (max-width: 600px) {
+            .container { padding-left: max(14px, env(safe-area-inset-left, 0px)); padding-right: max(14px, env(safe-area-inset-right, 0px)); }
+            nav .container { padding: 0 0.4rem 0 1.1rem; }
+            #hero { min-height: 85vh; min-height: 85svh; }
+            .section-title { letter-spacing: 0.06em; margin-bottom: 1.6rem; }
+            .exp-item { padding-left: 1rem; margin-left: 6px; }
+            .list-item { padding-left: 0.85rem; }
+            .exp-date { border-radius: 10px; }
+            .pub-links { gap: 10px !important; }
+            .pub-links a { min-height: 42px; padding: 8px 14px; max-width: 100%; }
+            .cv-neon-btn { display: flex; justify-content: center; width: 100%; min-height: 48px; }
+        }
+
+        /* Footer social links: 4 x 2 grid on phones */
+        @media (max-width: 600px) {
+            footer { padding: 2.4rem 0 calc(2rem + env(safe-area-inset-bottom, 0px)); }
+            footer h2 { font-size: 1.2rem; letter-spacing: 0.06em; }
+            .social-icons { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 8px; max-width: 320px; margin: 0 auto 1.4rem; justify-items: center; }
+            .social-btn { width: 48px; height: 48px; font-size: 1.2rem; margin: 0; }
+        }
+
+        /* Touch screens: no "stuck" hover effects, no costly fixed blur */
+        @media (hover: none) {
+            .glass-card:hover, .project-card:hover, .glass-card.settled:hover, .project-card.settled:hover, .social-btn:hover { transform: none; }
+            .project-card:hover .project-img { transform: none; }
+            .social-btn:active, .btn:active, .pub-links a:active, .cv-neon-btn:active { transform: scale(0.95); }
+            .glass-overlay { backdrop-filter: none; -webkit-backdrop-filter: none; }
+        }
+
         /* Accessibility — respect reduced-motion preferences */
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
@@ -947,9 +1008,10 @@
             </ul>
             <div class="nav-actions">
                 <button id="theme-toggle"><i class="fas fa-moon"></i></button>
-                <div class="menu-toggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+                <button type="button" class="menu-toggle" onclick="toggleMenu()" aria-label="Open menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
             </div>
         </div>
+        <div class="nav-backdrop" onclick="toggleMenu(false)"></div>
     </nav>
 
     <!-- ══════════════════════════════════════════════════════════════
@@ -996,9 +1058,9 @@
                         <h3 style="margin-top:0;">About Me</h3>
                         <p>Dedicated Researcher and Trainer specializing in Geographic Information Systems (GIS) and Remote Sensing. With a strong academic foundation in Geography and Environmental Studies, I focus on applying geospatial technologies to solve complex environmental challenges, such as Sea-Level Rise modeling and Land Use change analysis. Experienced in leading research teams and bridging the gap between spatial data and environmental policy through advanced analysis.</p>
                         <div class="info-list">
-                            <div class="info-item"><i class="fas fa-phone"></i> +880 1603012448</div>
+                            <div class="info-item"><i class="fas fa-phone"></i> <a href="tel:+8801603012448">+880 1603012448</a></div>
                             <div class="info-item"><i class="fas fa-map-marker-alt"></i> Mirzapur, Rajshahi</div>
-                            <div class="info-item"><i class="fas fa-envelope"></i> saazidaid@gmail.com</div>
+                            <div class="info-item"><i class="fas fa-envelope"></i> <a href="mailto:saazidaid@gmail.com">saazidaid@gmail.com</a></div>
                         </div>
                         <div style="margin-top: 1.5rem;">
                             <a href="./Md_Saazid_Bin_Saif_CV.pdf" download="Md_Saazid_Bin_Saif_CV.pdf" class="cv-neon-btn">
@@ -1795,14 +1857,14 @@
         <div class="container">
             <h2 style="margin-bottom:2rem;">Connect With Me</h2>
             <div class="social-icons">
-                <a href="https://www.facebook.com/Saazid24"                                        class="social-btn" title="Facebook">       <i class="fab fa-facebook-f"></i></a>
-                <a href="https://www.linkedin.com/in/saazid/"                                      class="social-btn" title="LinkedIn">       <i class="fab fa-linkedin-in"></i></a>
-                <a href="https://www.youtube.com/channel/UCh7rxk-zls5ahpsBchpMtYw"                class="social-btn" title="YouTube">        <i class="fab fa-youtube"></i></a>
-                <a href="https://www.instagram.com/nameless_person2004/"                           class="social-btn" title="Instagram">      <i class="fab fa-instagram"></i></a>
-                <a href="https://scholar.google.com/citations?user=1ZUcngUAAAAJ&amp;hl=en"         class="social-btn" title="Google Scholar"> <i class="ai ai-google-scholar"></i></a>
-                <a href="https://orcid.org/0009-0005-2538-1828"                                    class="social-btn" title="ORCID">          <i class="ai ai-orcid"></i></a>
-                <a href="https://www.researchgate.net/profile/Md-Saazid-Bin-Saif"                  class="social-btn" title="ResearchGate">   <i class="ai ai-researchgate"></i></a>
-                <a href="https://rubd.academia.edu/MdSaazidBinSaif"                               class="social-btn" title="Academia.edu">   <i class="ai ai-academia"></i></a>
+                <a href="https://www.facebook.com/Saazid24"                                        class="social-btn" title="Facebook" aria-label="Facebook" target="_blank" rel="noopener noreferrer">       <i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.linkedin.com/in/saazid/"                                      class="social-btn" title="LinkedIn" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">       <i class="fab fa-linkedin-in"></i></a>
+                <a href="https://www.youtube.com/channel/UCh7rxk-zls5ahpsBchpMtYw"                class="social-btn" title="YouTube" aria-label="YouTube" target="_blank" rel="noopener noreferrer">        <i class="fab fa-youtube"></i></a>
+                <a href="https://www.instagram.com/nameless_person2004/"                           class="social-btn" title="Instagram" aria-label="Instagram" target="_blank" rel="noopener noreferrer">      <i class="fab fa-instagram"></i></a>
+                <a href="https://scholar.google.com/citations?user=1ZUcngUAAAAJ&amp;hl=en"         class="social-btn" title="Google Scholar" aria-label="Google Scholar" target="_blank" rel="noopener noreferrer"> <i class="ai ai-google-scholar"></i></a>
+                <a href="https://orcid.org/0009-0005-2538-1828"                                    class="social-btn" title="ORCID" aria-label="ORCID" target="_blank" rel="noopener noreferrer">          <i class="ai ai-orcid"></i></a>
+                <a href="https://www.researchgate.net/profile/Md-Saazid-Bin-Saif"                  class="social-btn" title="ResearchGate" aria-label="ResearchGate" target="_blank" rel="noopener noreferrer">   <i class="ai ai-researchgate"></i></a>
+                <a href="https://rubd.academia.edu/MdSaazidBinSaif"                               class="social-btn" title="Academia.edu" aria-label="Academia.edu" target="_blank" rel="noopener noreferrer">   <i class="ai ai-academia"></i></a>
             </div>
             <p>&copy; 2026 Md Saazid Bin Saif. All rights reserved.</p>
         </div>
@@ -1813,16 +1875,20 @@
          ══════════════════════════════════════════════════════════════ -->
     <script>
         /* ── Mobile drawer toggle (also used by inline onclick handlers) ── */
-        function toggleMenu() {
-            if (window.innerWidth > 1000) return;           // drawer only exists on small screens
-            const nav  = document.querySelector('.nav-links');
-            const icon = document.querySelector('.menu-toggle i');
-            nav.classList.toggle('active');
-            icon.classList.replace(
-                nav.classList.contains('active') ? 'fa-bars'  : 'fa-xmark',
-                nav.classList.contains('active') ? 'fa-xmark' : 'fa-bars'
-            );
+        function toggleMenu(force) {
+            const links  = document.querySelector('.nav-links');
+            const button = document.querySelector('.menu-toggle');
+            const small  = window.innerWidth <= 1000;
+            const open   = small && (typeof force === 'boolean' ? force : !links.classList.contains('active'));
+            links.classList.toggle('active', open);
+            document.querySelector('.nav-backdrop').classList.toggle('show', open);
+            document.documentElement.classList.toggle('menu-open', open);
+            button.setAttribute('aria-expanded', open);
+            button.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+            button.querySelector('i').className = open ? 'fas fa-xmark' : 'fas fa-bars';
         }
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleMenu(false); });
+        window.addEventListener('resize', () => { if (window.innerWidth > 1000) toggleMenu(false); });
 
         (function () {
             'use strict';
